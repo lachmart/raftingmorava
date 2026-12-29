@@ -46,6 +46,19 @@ class TripsListTest extends TestCase
             ->assertTableColumnFormattedStateSet('trip.name', 'Výlet 1', $day);
     }
 
+    public function test_the_date_starts_with_a_two_letter_weekday(): void
+    {
+        app()->setLocale('cs');
+        $monday = Carbon::today()->next(Carbon::MONDAY);
+        $offset = (int) Carbon::today()->diffInDays($monday);
+        $days = $this->trip($offset, $offset + 6)->days()->get();
+
+        $list = Livewire::test(ListTrips::class);
+        foreach (['Po', 'Út', 'St', 'Čt', 'Pá', 'So', 'Ne'] as $i => $weekday) {
+            $list->assertTableColumnFormattedStateSet('date', $weekday.' '.$days[$i]->date->format('d.m.Y'), $days[$i]);
+        }
+    }
+
     public function test_the_client_is_left_out_of_the_name_since_it_has_its_own_column(): void
     {
         $trip = $this->trip(1, 1);

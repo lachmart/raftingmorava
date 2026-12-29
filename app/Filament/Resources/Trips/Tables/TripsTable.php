@@ -80,7 +80,7 @@ class TripsTable
                 // Weekday inline ("Po 24.11.2026") instead of a second line – keeps the rows low.
                 TextColumn::make('date')->label('Datum')->sortable()->toggleable()
                     ->formatStateUsing(fn (TripDay $record) => $record->date
-                        ? Str::ucfirst($record->date->translatedFormat('D')).' '.$record->date->format('d.m.Y')
+                        ? Str::ucfirst($record->date->isoFormat('dd')).' '.$record->date->format('d.m.Y')
                         : null),
                 // The day's start (or meeting time when the start isn't set yet).
                 TextColumn::make('time')->label('Čas')->toggleable()->placeholder('—')
