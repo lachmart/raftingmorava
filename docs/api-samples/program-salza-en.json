@@ -1,0 +1,114 @@
+{
+    "data": {
+        "id": 17,
+        "slug": "salza-austria",
+        "title": "Salza, the Austrian gem",
+        "perex": "Three days of canoeing on the crystal-clear Salza.",
+        "cover": {
+            "url": "https://system.raftingmorava.cz/uploads/programs/ukazka-salza.jpg",
+            "width": 1920,
+            "height": 1280,
+            "alt": "Sample photo"
+        },
+        "price": 4699,
+        "price_unit": "person",
+        "duration_label": "3 days",
+        "duration_minutes": null,
+        "number_of_days": 3,
+        "difficulty": "medium",
+        "vessels": [
+            {
+                "name": "Canoe / Baraka",
+                "slug": "kanoe"
+            }
+        ],
+        "region": {
+            "name": "Austria · Salza",
+            "slug": "rakousko-salza"
+        },
+        "category": {
+            "name": "Trips abroad",
+            "slug": "trips-abroad"
+        },
+        "description": "<p>Sample trip description.</p>",
+        "included": "<ul><li>transport</li><li>campsite</li><li>instructors and equipment</li></ul>",
+        "bring": "<ul><li>tent, sleeping bag, mat</li></ul>",
+        "camp": "Palfau",
+        "departure_place": "Olomouc",
+        "price_note": null,
+        "itinerary": [
+            {
+                "day": 1,
+                "time": "17:00",
+                "text": "Departure from Olomouc"
+            },
+            {
+                "day": 2,
+                "time": null,
+                "text": "First section of the Salza"
+            },
+            {
+                "day": 3,
+                "time": "21:00",
+                "text": "Return to Olomouc"
+            }
+        ],
+        "group_min": null,
+        "group_max": null,
+        "min_age": null,
+        "gallery": [
+            {
+                "url": "https://system.raftingmorava.cz/uploads/programs/ukazka-1.jpg",
+                "width": 1920,
+                "height": 1280,
+                "alt": "Sample photo"
+            },
+            {
+                "url": "https://system.raftingmorava.cz/uploads/programs/ukazka-2.jpg",
+                "width": 1920,
+                "height": 1280,
+                "alt": "Sample photo"
+            }
+        ],
+        "days": [],
+        "schedule_mode": "both",
+        "departures": [
+            {
+                "id": 1,
+                "start_date": "2027-04-23",
+                "end_date": "2027-04-25",
+                "status": "full",
+                "provisional": false,
+                "bookable": false
+            },
+            {
+                "id": 2,
+                "start_date": "2027-05-14",
+                "end_date": "2027-05-16",
+                "status": "last_places",
+                "provisional": false,
+                "bookable": true
+            },
+            {
+                "id": 3,
+                "start_date": "2027-06-25",
+                "end_date": "2027-06-27",
+                "status": "open",
+                "provisional": true,
+                "bookable": true
+            }
+        ],
+        "seo": {
+            "title": "Salza, the Austrian gem",
+            "description": "Three days of canoeing on the crystal-clear Salza."
+        },
+        "alternates": {
+            "cs": "salza",
+            "en": "salza-austria"
+        }
+    },
+    "meta": {
+        "lang": "en",
+        "version": 7
+    }
+}

@@ -24,7 +24,7 @@ class TripCreateWizardTest extends TestCase
     private function program(int $days = 1): TripProgram
     {
         $program = TripProgram::create([
-            'name' => 'Rafting Morava', 'category' => 'domestic', 'number_of_days' => $days,
+            'name' => 'Rafting Morava', 'number_of_days' => $days,
             'meeting_offset_minutes' => 30, 'duration_minutes' => 180, 'instructor_reward' => 900,
         ]);
         $program->programDays()->create([

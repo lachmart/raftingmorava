@@ -47,6 +47,17 @@ return [
             'report' => false,
         ],
 
+        // Website images. Lives directly in public/ because the shared hosting can't run
+        // `storage:link` (no CLI). Images are resized in the browser before upload.
+        'uploads' => [
+            'driver' => 'local',
+            'root' => public_path('uploads'),
+            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/uploads',
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

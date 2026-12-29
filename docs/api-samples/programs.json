@@ -1,0 +1,72 @@
+{
+    "data": [
+        {
+            "id": 17,
+            "slug": "salza",
+            "title": "Salza, rakouská perla",
+            "perex": "Tři dny na kánoi po průzračné Salze.",
+            "cover": {
+                "url": "https://system.raftingmorava.cz/uploads/programs/ukazka-salza.jpg",
+                "width": 1920,
+                "height": 1280,
+                "alt": "Ukázková fotka"
+            },
+            "price": 4699,
+            "price_unit": "person",
+            "duration_label": "3 dny",
+            "duration_minutes": null,
+            "number_of_days": 3,
+            "difficulty": "medium",
+            "vessels": [
+                {
+                    "name": "Kánoe / Baraka",
+                    "slug": "kanoe"
+                }
+            ],
+            "region": {
+                "name": "Rakousko · Salza",
+                "slug": "rakousko-salza"
+            },
+            "category": {
+                "name": "Zahraniční výlety",
+                "slug": "zahranicni-vylety"
+            }
+        },
+        {
+            "id": 15,
+            "slug": "moravice",
+            "title": "Moravice",
+            "perex": "Celý den na raftu.",
+            "cover": {
+                "url": "https://system.raftingmorava.cz/uploads/programs/ukazka-moravice.jpg",
+                "width": 1920,
+                "height": 1280,
+                "alt": "Ukázková fotka"
+            },
+            "price": 850,
+            "price_unit": "person",
+            "duration_label": "1 den",
+            "duration_minutes": null,
+            "number_of_days": 1,
+            "difficulty": "easy",
+            "vessels": [
+                {
+                    "name": "Raft",
+                    "slug": "raft"
+                }
+            ],
+            "region": {
+                "name": "Moravice",
+                "slug": "moravice"
+            },
+            "category": {
+                "name": "Výlety v ČR",
+                "slug": "ceske-vylety"
+            }
+        }
+    ],
+    "meta": {
+        "lang": "cs",
+        "version": 7
+    }
+}

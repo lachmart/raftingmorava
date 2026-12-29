@@ -13,7 +13,7 @@ class TripDayFormTimesTest extends TestCase
 
     private function program(): TripProgram
     {
-        return TripProgram::create(['name' => 'R '.uniqid(), 'category' => 'domestic', 'number_of_days' => 1,
+        return TripProgram::create(['name' => 'R '.uniqid(), 'number_of_days' => 1,
             'meeting_offset_minutes' => 30, 'duration_minutes' => 180]);
     }
 

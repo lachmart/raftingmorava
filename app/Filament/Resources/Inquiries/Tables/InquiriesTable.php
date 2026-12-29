@@ -33,6 +33,8 @@ class InquiriesTable
                 TextColumn::make('proposed_program_name')->label('Navrhovaný program')->searchable()->wrap(),
                 TextColumn::make('program.name')->label('Spárovaný program')->placeholder('— nespárováno —')->toggleable(),
                 TextColumn::make('approximate_dates')->label('Termíny (orient.)')->toggleable(),
+                TextColumn::make('items')->label('Vybavení')->placeholder('—')->wrap()->toggleable()
+                    ->state(fn (Inquiry $record) => $record->itemsLabel()),
                 TextColumn::make('people_count')->label('Osob')->numeric()->sortable(),
                 TextColumn::make('source')->label('Zdroj')->badge()
                     ->formatStateUsing(fn (string $state) => Inquiry::SOURCES[$state] ?? $state)->toggleable(),
@@ -60,24 +62,29 @@ class InquiriesTable
                     ->visible(fn (Inquiry $record) => $record->status !== 'confirmed')
                     ->schema([
                         Select::make('type')->label('Typ výletu')->options(Trip::TYPES)
-                            ->default('guided')->required(),
+                            ->default(fn (Inquiry $record) => $record->type === 'rental' ? 'rental' : 'guided')->required(),
                         Select::make('trip_program_id')->label('Program (potvrdit/upravit)')
                             ->options(fn () => TripProgram::orderBy('name')->pluck('name', 'id'))
                             ->searchable()
                             ->default(fn (Inquiry $record) => $record->program_id)
                             ->live()
                             ->helperText('Předvyplněno dle shody názvu; admin může upravit.'),
-                        DatePicker::make('date_from')->label('Termín od (potvrdit)')->required()->native(false)->displayFormat('d.m.Y')->live(),
+                        DatePicker::make('date_from')->label('Termín od (potvrdit)')
+                            ->default(fn (Inquiry $record) => $record->departure?->start_date->toDateString())->required()->native(false)->displayFormat('d.m.Y')->live(),
                         TimePicker::make('start_time')->label('Čas startu')->seconds(false)->required()
                             ->helperText('Odesílá se zákazníkovi v potvrzovacím e-mailu.'),
                         // End date is derived from the program's day template (number of days), not entered.
                         Placeholder::make('computed_date_to')->label('Termín do (dle šablony)')
-                            ->content(function (Get $get): string {
+                            ->content(function (Get $get, Inquiry $record): string {
                                 $from = $get('date_from');
                                 if (! $from) {
                                     return '— nejdřív vyber termín od —';
                                 }
                                 $days = self::templateDays($get('trip_program_id'));
+                                $departure = $record->departure;
+                                if ($departure && $departure->trip_program_id === (int) $get('trip_program_id') && $departure->start_date->isSameDay(Carbon::parse($from))) {
+                                    $days = (int) $departure->start_date->diffInDays($departure->end_date) + 1;
+                                }
 
                                 return Carbon::parse($from)->addDays($days - 1)->format('d.m.Y') . ' (' . $days . ' ' . ($days === 1 ? 'den' : 'dní') . ')';
                             }),

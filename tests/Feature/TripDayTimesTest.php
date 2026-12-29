@@ -15,7 +15,7 @@ class TripDayTimesTest extends TestCase
     private function program(array $attrs = []): TripProgram
     {
         return TripProgram::create(array_merge([
-            'name' => 'Rafting '.uniqid(), 'category' => 'domestic', 'number_of_days' => 1,
+            'name' => 'Rafting '.uniqid(), 'number_of_days' => 1,
             'meeting_offset_minutes' => 30, 'duration_minutes' => 180,
         ], $attrs));
     }

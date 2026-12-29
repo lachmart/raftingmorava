@@ -1,7 +1,8 @@
 # Web raftingmorava.cz z dat systému: obsah, administrace a API
 
 **Datum:** 2026-10-20
-**Stav:** Schváleno uživatelem. Implementace odložena (2026-10-21).
+**Stav:** Implementováno 2026-12-29 (etapy 1–3) včetně termínů výletů podle návrhu webaře. Kde se
+starší text níže liší, platí sekce „Změny při implementaci“.
 **Smlouva pro webaře:** Claude Doc „Rafting Morava – API pro web (v1)“ –
 https://claude.ai/artifact/PvYSTzMLCFEga75w9euutb (tato specifikace je s ním srovnaná).
 
@@ -27,6 +28,34 @@ mimo tuto specifikaci.
 - **API:** REST jen pro čtení + webhook „Publikovat web“ (varianta A). Export-dump ani GraphQL ne.
 - **Bez nových composer balíčků** – kvůli sdílenému hostingu (chybí PHP rozšíření, např. pro
   `spatie/laravel-medialibrary`). Ani `spatie/laravel-translatable`.
+
+## Změny při implementaci (2026-12-29)
+
+**Termíny výletů** – tabulka `program_departures` (`start_date`, `end_date`, `status`
+`open`/`last_places`/`full`, `provisional`, `published`). Je to jen nabídka pro web, **ne výlet**;
+výlet vzniká až převodem poptávky. Stav se nastavuje ručně, účastníci se nepočítají.
+- `trip_programs.schedule_mode`: `on_request` (výchozí; termíny se nevrací), `fixed`, `both`.
+- Detail programu vrací `schedule_mode` a `departures[]` (`id, start_date, end_date, status,
+  provisional, bookable`); jen zveřejněné s `end_date >= dnes` v Europe/Prague.
+- `bookable` = není obsazeno a začíná nejdřív zítra. Běžící termín je vidět, ale poptat nejde.
+- `POST /inquiries` má `departure_id`; termín, který nelze poptat → `422` u `departure_id`.
+  U `fixed` je `departure_id` povinné, pokud nějaký termín poptat jde. Duplicity rozlišují i termín.
+- Převod poptávky převezme datum a délku vybraného termínu.
+
+**Nová pole programu:** `price_unit` (`person`/`child`/`group`, vždy vyplněné), `duration_minutes`,
+`included`, `bring` (HTML), `camp`, `departure_place`; `itinerary[].day` (nullable).
+
+**Publikace:** `published_version` = web požadavek přijal. Dokončení ověřuje tlačítko „Ověřit stav
+webu“ z `{web_url}/version.json` (`{"version": N}`, web tam zapíše `meta.version` z buildu).
+
+**Jinak než v původním návrhu:**
+- Serverová cache odpovědí není (stačí `ETag` + `max-age=300`); termíny a plánované aktuality se tak
+  mění včas.
+- Veřejný tvar dat drží `App\Support\Web\WebData` (místo JsonResource) s výčtem polí.
+- Limity: čtení 300/min/IP; poptávky 5/min na IP + e-mail a 30/min na IP (hosting je za proxy).
+- `site_settings.allowed_origins` – další adresy pro CORS (náhled webu).
+- Sloupec `trip_programs.category` v DB zatím zůstává (nepoužitý), aby šlo SQL spustit před FTP.
+- Telefon a e-mail týmu jdou do `/team`, jen když je Superadmin u člena vyplní.
 
 ## Omezení hostingu (viz paměť „produkční hosting“)
 

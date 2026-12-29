@@ -20,6 +20,11 @@ class CustomerInquiryConfirmedNotification extends TemplatedNotification
         return EmailTemplate::KEY_CONFIRMATION;
     }
 
+    protected function lang(): string
+    {
+        return $this->trip->lang ?? 'cs';
+    }
+
     public function toMail(object $notifiable): MailMessage
     {
         $mail = parent::toMail($notifiable);
@@ -57,7 +62,7 @@ class CustomerInquiryConfirmedNotification extends TemplatedNotification
 
         return [
             'client_name' => $trip->client_name ?? '',
-            'program_name' => $trip->program?->name ?? $trip->name,
+            'program_name' => ($this->lang() === 'en' ? $trip->program?->translated('title', 'en') : null) ?: ($trip->program?->name ?? $trip->name),
             'date_range' => $dateRange,
             'date_from' => $dateFrom,
             'date_to' => $dateTo,

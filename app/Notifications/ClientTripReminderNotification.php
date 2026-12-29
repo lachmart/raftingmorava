@@ -21,6 +21,11 @@ class ClientTripReminderNotification extends TemplatedNotification
             : EmailTemplate::KEY_CLIENT_REMINDER_GUIDED;
     }
 
+    protected function lang(): string
+    {
+        return $this->trip->lang ?? 'cs';
+    }
+
     public function toMail(object $notifiable): MailMessage
     {
         return parent::toMail($notifiable)->cc(config('company.email'));
@@ -33,7 +38,7 @@ class ClientTripReminderNotification extends TemplatedNotification
 
         return [
             'client_name' => $trip->client_name ?? '',
-            'trip_name' => $trip->program?->name ?? $trip->name,
+            'trip_name' => ($this->lang() === 'en' ? $trip->program?->translated('title', 'en') : null) ?: ($trip->program?->name ?? $trip->name),
             'date_from' => $trip->date_from?->format('d.m.Y') ?? '',
             'start_time' => $firstDay?->start_time ? substr((string) $firstDay->start_time, 0, 5) : '',
             'location_name' => $firstDay?->location?->name ?? '',

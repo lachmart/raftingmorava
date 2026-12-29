@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Inquiries\Schemas;
 
 use App\Models\Inquiry;
+use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
@@ -27,6 +28,11 @@ class InquiryForm
                     ->tel(),
                 TextInput::make('people_count')->label('Počet osob')
                     ->numeric(),
+                Select::make('lang')->label('Jazyk e-mailů')->options(['cs' => 'Čeština', 'en' => 'Angličtina'])
+                    ->default('cs')->required(),
+                Placeholder::make('items_label')->label('Poptávané vybavení')
+                    ->content(fn (?Inquiry $record) => $record?->itemsLabel())
+                    ->visible(fn (?Inquiry $record) => filled($record?->items)),
                 Textarea::make('note')->label('Poznámka')
                     ->columnSpanFull(),
                 Select::make('status')->label('Stav')

@@ -19,7 +19,7 @@ class ConfirmationDateRangeTest extends TestCase
     private function bodyFor(string $from, string $to): string
     {
         $program = TripProgram::create([
-            'name' => '1 denní Nebe a Voda', 'category' => 'domestic',
+            'name' => '1 denní Nebe a Voda',
             'number_of_days' => 1, 'duration_minutes' => 240, 'meeting_offset_minutes' => 30,
             'instructor_reward' => 900,
         ]);

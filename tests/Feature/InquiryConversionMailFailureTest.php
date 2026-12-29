@@ -26,7 +26,7 @@ class InquiryConversionMailFailureTest extends TestCase
         );
 
         $program = TripProgram::create([
-            'name' => 'Jednodenní trasa', 'category' => 'domestic',
+            'name' => 'Jednodenní trasa',
             'number_of_days' => 1, 'duration_minutes' => 240, 'meeting_offset_minutes' => 30,
             'instructor_reward' => 900,
         ]);

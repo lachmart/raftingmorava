@@ -30,7 +30,7 @@ class DemoTripsSeeder extends Seeder
         $location = Location::first();
 
         // --- Single-day "guided" trip (tomorrow) ---
-        $program1 = TripProgram::where('category', 'domestic')->first();
+        $program1 = TripProgram::whereRelation('webCategory', 'slug->cs', 'ceske-vylety')->first();
         $trip1 = Trip::updateOrCreate(
             ['name' => 'UKÁZKA – Jednodenní rafting (demo)'],
             [
@@ -56,7 +56,7 @@ class DemoTripsSeeder extends Seeder
         $this->assign($day1, $instructors->take(2), $drivers->first());
 
         // --- Multi-day "guided" trip (3 days) ---
-        $program2 = TripProgram::where('category', 'school')->skip(1)->first() ?? TripProgram::where('category', 'school')->first();
+        $program2 = TripProgram::whereRelation('webCategory', 'slug->cs', 'skolni-vylety')->skip(1)->first() ?? TripProgram::whereRelation('webCategory', 'slug->cs', 'skolni-vylety')->first();
         $from = Carbon::today()->addDays(7);
         $trip2 = Trip::updateOrCreate(
             ['name' => 'UKÁZKA – Vícedenní školní výlet (demo)'],

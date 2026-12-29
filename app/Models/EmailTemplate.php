@@ -70,10 +70,16 @@ class EmailTemplate extends Model
         ];
     }
 
+    /** English variants ("<key>_en") share the macros of the Czech template. */
+    public static function macrosFor(?string $key): array
+    {
+        return self::availableMacros()[preg_replace('/_en$/', '', (string) $key)] ?? [];
+    }
+
     /** Macros available for this specific template (by key). */
     public function macros(): array
     {
-        return self::availableMacros()[$this->key] ?? [];
+        return self::macrosFor($this->key);
     }
 
     /**

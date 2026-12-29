@@ -2,6 +2,7 @@
 
 namespace App\Actions;
 
+use App\Models\Equipment;
 use App\Models\Inquiry;
 use App\Models\Trip;
 use App\Models\TripDay;
@@ -36,9 +37,15 @@ class ConvertInquiryToTrip
             $dayCount = max(1, $program?->number_of_days ?? 1);
             $to = $from->copy()->addDays($dayCount - 1);
 
+            // A departure picked on the website knows its own length – unless the admin moved the date.
+            $departure = $inquiry->departure;
+            if ($departure && $departure->trip_program_id === $program?->id && $departure->start_date->isSameDay($from)) {
+                $to = $departure->end_date->copy();
+            }
+
             $trip = Trip::create([
                 'trip_program_id' => $programId,
-                'type' => $data['type'] ?? 'guided',
+                'type' => $data['type'] ?? ($inquiry->type === 'rental' ? 'rental' : 'guided'),
                 'name' => $inquiry->program?->name ?? $inquiry->proposed_program_name ?? 'Výlet z poptávky',
                 'client_name' => $inquiry->client_name,
                 'client_email' => $inquiry->client_email,
@@ -48,12 +55,23 @@ class ConvertInquiryToTrip
                 'planned_paying_count' => $data['planned_paying_count'] ?? $inquiry->people_count,
                 'status' => 'planned',
                 'inquiry_id' => $inquiry->id,
+                'lang' => $inquiry->lang ?? 'cs',
             ]);
 
             // Days with the program's boarding/exit points and default times (day 1 from the
             // confirmed start, later days 9–15) – the same drafts the create wizard uses.
             foreach (TripDayDrafts::build($program, $from->toDateString(), $to->toDateString(), $data['start_time'] ?? null) as $draft) {
                 TripDay::create(['trip_id' => $trip->id, ...$draft]);
+            }
+
+            // Equipment requested from the rental page; the price follows the usual rental rules.
+            if ($trip->type === 'rental' && $inquiry->items) {
+                foreach ($inquiry->items as $item) {
+                    if (Equipment::whereKey($item['equipment_id'])->exists()) {
+                        $trip->equipmentItems()->create(['equipment_id' => $item['equipment_id'], 'quantity' => $item['quantity']]);
+                    }
+                }
+                $trip->recalculateRentalPrice();
             }
 
             // Carry the inquiry note over as the first post in the trip's note thread.

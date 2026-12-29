@@ -1,0 +1,64 @@
+{
+    "data": {
+        "vessels": [
+            {
+                "name": "Raft",
+                "slug": "raft",
+                "count": 1
+            },
+            {
+                "name": "Kánoe / Baraka",
+                "slug": "kanoe",
+                "count": 1
+            },
+            {
+                "name": "Kajak",
+                "slug": "kajak",
+                "count": 0
+            },
+            {
+                "name": "Packraft",
+                "slug": "packraft",
+                "count": 0
+            },
+            {
+                "name": "Paddleboard",
+                "slug": "paddleboard",
+                "count": 0
+            }
+        ],
+        "regions": [
+            {
+                "name": "Rakousko · Salza",
+                "slug": "rakousko-salza",
+                "count": 1
+            },
+            {
+                "name": "Moravice",
+                "slug": "moravice",
+                "count": 1
+            }
+        ],
+        "difficulties": [
+            {
+                "value": "easy",
+                "name": "Lehká",
+                "count": 1
+            },
+            {
+                "value": "medium",
+                "name": "Střední",
+                "count": 1
+            },
+            {
+                "value": "hard",
+                "name": "Těžká",
+                "count": 0
+            }
+        ]
+    },
+    "meta": {
+        "lang": "cs",
+        "version": 7
+    }
+}

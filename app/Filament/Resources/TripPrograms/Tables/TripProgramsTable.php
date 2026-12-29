@@ -15,12 +15,13 @@ class TripProgramsTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->modifyQueryUsing(fn ($query) => $query->with('webCategory'))
             ->columns([
                 TextColumn::make('name')->label('Název')
                     ->searchable(),
-                TextColumn::make('category')->label('Kategorie')
-                    ->badge()
-                    ->formatStateUsing(fn (string $state) => TripProgram::CATEGORIES[$state] ?? $state),
+                TextColumn::make('webCategory.name')->label('Kategorie')
+                    ->badge()->placeholder('—')
+                    ->state(fn (TripProgram $record) => $record->webCategory?->translated('name')),
                 TextColumn::make('price_per_person')->label('Cena za osobu (Kč)')
                     ->numeric()
                     ->sortable(),
@@ -29,6 +30,7 @@ class TripProgramsTable
                     ->sortable(),
                 IconColumn::make('active')->label('Aktivní')
                     ->boolean(),
+                IconColumn::make('published')->label('Na webu')->boolean(),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

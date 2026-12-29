@@ -22,6 +22,12 @@ abstract class TemplatedNotification extends Notification implements ShouldQueue
     /** Macro values for substitution in the template. */
     abstract protected function macroData(object $notifiable): array;
 
+    /** Customer's language; English uses the "<key>_en" template when it exists. */
+    protected function lang(): string
+    {
+        return 'cs';
+    }
+
     public function via(object $notifiable): array
     {
         return ['mail'];
@@ -29,7 +35,8 @@ abstract class TemplatedNotification extends Notification implements ShouldQueue
 
     public function toMail(object $notifiable): MailMessage
     {
-        $template = EmailTemplate::where('key', $this->templateKey())->first();
+        $template = ($this->lang() === 'en' ? EmailTemplate::where('key', $this->templateKey().'_en')->first() : null)
+            ?? EmailTemplate::where('key', $this->templateKey())->first();
 
         // Without a template (should not happen – we seed defaults) send at least an empty envelope.
         if (! $template) {

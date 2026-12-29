@@ -5,6 +5,7 @@ namespace App\Filament\Resources\TripPrograms;
 use App\Filament\Resources\TripPrograms\Pages\CreateTripProgram;
 use App\Filament\Resources\TripPrograms\Pages\EditTripProgram;
 use App\Filament\Resources\TripPrograms\Pages\ListTripPrograms;
+use App\Filament\Resources\TripPrograms\RelationManagers\DeparturesRelationManager;
 use App\Filament\Resources\TripPrograms\Schemas\TripProgramForm;
 use App\Filament\Resources\TripPrograms\Tables\TripProgramsTable;
 use App\Models\TripProgram;
@@ -40,7 +41,7 @@ class TripProgramResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            DeparturesRelationManager::class,
         ];
     }
 

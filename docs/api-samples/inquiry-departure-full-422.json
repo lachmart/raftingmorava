@@ -1,0 +1,27 @@
+{
+    "request": {
+        "type": "program",
+        "program_id": 17,
+        "departure_id": 1,
+        "name": "Jana Ukázková",
+        "email": "jana@example.com",
+        "phone": "+420 700 000 000",
+        "people_count": 4,
+        "note": null,
+        "lang": "cs",
+        "consent": true,
+        "website": "",
+        "started_at": 1798571316
+    },
+    "response": {
+        "status": 422,
+        "body": {
+            "message": "Zkontrolujte prosím vyplněné údaje.",
+            "errors": {
+                "departure_id": [
+                    "Vybraný termín už není k dispozici. Zvolte prosím jiný."
+                ]
+            }
+        }
+    }
+}

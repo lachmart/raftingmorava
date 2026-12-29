@@ -20,7 +20,7 @@ class Trip extends Model
         'client_name', 'customer_category', 'client_email', 'client_phone', 'onsite_phone',
         'date_from', 'date_to',
         'planned_paying_count', 'planned_escort_count', 'children_ages',
-        'status', 'instructor_reward', 'total_price', 'price_manually_set', 'inquiry_id', 'reminder_sent_at',
+        'status', 'instructor_reward', 'total_price', 'price_manually_set', 'inquiry_id', 'reminder_sent_at', 'lang',
         // settlement
         'actual_paying_count', 'actual_escort_count', 'amount_paid',
         'payment_method', 'document_number', 'payment_date',

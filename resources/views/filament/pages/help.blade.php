@@ -150,6 +150,22 @@
                 <li style="{{ $liStyle }}"><strong>Žebříček instruktorů</strong> – pořadí dle odjetých dnů + celková a vyplacená odměna, filtr obdobím.</li>
             </ul>
         </x-filament::section>
+
+        <x-filament::section>
+            <x-slot name="heading">Web (jen Superadmin)</x-slot>
+            <ul style="{{ $ulStyle }}">
+                <li style="{{ $liStyle }}">V menu <strong>Web</strong> se spravuje veškerý obsah webu raftingmorava.cz česky i anglicky (záložky <em>Čeština / Angličtina</em>). Chybí-li anglický text, web ukáže český.</li>
+                <li style="{{ $liStyle }}"><strong>Programy</strong> – v ceníku záložka <strong>Web</strong>: publikace, texty, harmonogram, fotky, kategorie, plavidla, oblast, obtížnost. Na web jde jen program s „Publikovat na webu“.</li>
+                <li style="{{ $liStyle }}"><strong>Termíny na webu</strong> – tabulka pod formulářem programu. V záložce Web zvol, jestli výlet jezdí <em>po domluvě</em>, <em>jen ve vypsané termíny</em>, nebo <em>obojí</em>. Obsazenost (Volno / Poslední místa / Obsazeno) přepínáš ručně přímo v tabulce. Uplynulé termíny z webu zmizí samy, najdeš je pod filtrem <em>Minulé</em>. Termín není výlet – ten vznikne až převodem poptávky.</li>
+                <li style="{{ $liStyle }}"><strong>Adresa (slug)</strong> – část URL, např. <code>/vylety/1-denni-nebe-a-voda/</code>. Při přepisu obsahu zadávej stejné adresy jako na dnešním webu, ať se neztratí odkazy z Googlu.</li>
+                <li style="{{ $liStyle }}"><strong>Kategorie, plavidla, oblasti</strong> – menu a filtry webu; pořadí přetažením.</li>
+                <li style="{{ $liStyle }}"><strong>Lokace</strong> (souřadnice → mapa nástupních míst) a <strong>Vybavení</strong> (ceník půjčovny) mají sekci „Web“.</li>
+                <li style="{{ $liStyle }}"><strong>Aktuality, stránky, časté dotazy, tým, recenze, partneři</strong> – obsah jednotlivých částí webu. Aktualita bez data publikace je koncept.</li>
+                <li style="{{ $liStyle }}"><strong>Fotky</strong> se před nahráním samy zmenší (max. 1920 px). Vyplňuj popisek – čte ho Google i nevidomí.</li>
+                <li style="{{ $liStyle }}"><strong>Nastavení webu</strong> – kontakty, sociální sítě, adresa webu (pro odkaz „Zobrazit na webu“).</li>
+                <li style="{{ $liStyle }}"><strong>Publikovat web</strong> – změny se na webu objeví až po kliknutí. Jestli web publikaci dokončil, zjistíš v Nastavení webu tlačítkem <em>Ověřit stav webu</em>.</li>
+            </ul>
+        </x-filament::section>
     @endif
 
     {{-- ===================== ROLE ===================== --}}

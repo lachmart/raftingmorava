@@ -22,7 +22,7 @@ class InquiryConversionTest extends TestCase
         $loc2 = Location::create(['name' => 'Litovel']);
 
         $program = TripProgram::create([
-            'name' => 'Dvoudenní trasa', 'category' => 'domestic',
+            'name' => 'Dvoudenní trasa',
             'number_of_days' => 2, 'duration_minutes' => 240, 'meeting_offset_minutes' => 50,
             'instructor_reward' => 1800,
         ]);

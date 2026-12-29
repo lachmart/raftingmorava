@@ -36,7 +36,7 @@ class EmailTemplateForm
                         Placeholder::make('macros_help')
                             ->hiddenLabel()
                             ->content(function (Get $get): HtmlString {
-                                $macros = EmailTemplate::availableMacros()[$get('key')] ?? [];
+                                $macros = EmailTemplate::macrosFor($get('key'));
                                 if ($macros === []) {
                                     return new HtmlString('<span class="text-gray-500">Pro tuto šablonu nejsou definována žádná makra.</span>');
                                 }

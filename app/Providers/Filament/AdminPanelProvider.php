@@ -55,6 +55,7 @@ class AdminPanelProvider extends PanelProvider
                 NavigationGroup::make('Přehledy'),
                 NavigationGroup::make('Správa'),
                 NavigationGroup::make('Číselníky'),
+                NavigationGroup::make('Web'),
                 NavigationGroup::make('Nápověda'),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')

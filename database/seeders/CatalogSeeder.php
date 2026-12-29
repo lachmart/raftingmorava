@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Category;
 use App\Models\Equipment;
 use App\Models\Location;
 use App\Models\TripProgram;
@@ -13,15 +14,15 @@ use Illuminate\Database\Seeder;
  * CSV files in database/seeders/data/. Vehicles are samples (not supplied – see README).
  *
  * NOTE: the CSV files keep Czech headers/values (user-supplied data), so $row['...'] keys and the
- * CSV category values below are Czech on purpose. They are mapped to English enum values.
+ * CSV category values below are Czech on purpose. They are mapped to website categories.
  */
 class CatalogSeeder extends Seeder
 {
-    // CSV "kategorie" text → TripProgram.category enum.
+    // CSV "kategorie" text → website category slug.
     private const CATEGORY_MAP = [
-        'Skolni vylety' => 'school',
-        'Vylety v CR' => 'domestic',
-        'Zahranicni vylety' => 'foreign',
+        'Skolni vylety' => 'skolni-vylety',
+        'Vylety v CR' => 'ceske-vylety',
+        'Zahranicni vylety' => 'zahranicni-vylety',
     ];
 
     public function run(): void
@@ -45,7 +46,7 @@ class CatalogSeeder extends Seeder
             $program = TripProgram::updateOrCreate(
                 ['name' => $name], // exact WP name = key for exact-match inquiry pairing
                 [
-                    'category' => self::CATEGORY_MAP[trim($row['kategorie'] ?? '')] ?? 'domestic',
+                    'web_category_id' => self::categoryId(self::CATEGORY_MAP[trim($row['kategorie'] ?? '')] ?? 'ceske-vylety'),
                     'price_per_person' => self::number($row['cena_za_osobu'] ?? null),
                     // Empty reward = "by agreement" (null), not 0.
                     'instructor_reward' => self::number($row['odmena_instruktora'] ?? null),
@@ -66,9 +67,9 @@ class CatalogSeeder extends Seeder
 
         // Generic flat rates for multi-day trips without a specific route (see spec 2b.1 / 2e).
         TripProgram::updateOrCreate(['name' => 'Dvoudenní — obecně'],
-            ['category' => 'domestic', 'price_per_person' => null, 'instructor_reward' => 1800, 'number_of_days' => 2, 'active' => true]);
+            ['web_category_id' => self::categoryId('ceske-vylety'), 'price_per_person' => null, 'instructor_reward' => 1800, 'number_of_days' => 2, 'active' => true]);
         TripProgram::updateOrCreate(['name' => 'Třídenní — obecně'],
-            ['category' => 'domestic', 'price_per_person' => null, 'instructor_reward' => 2700, 'number_of_days' => 3, 'active' => true]);
+            ['web_category_id' => self::categoryId('ceske-vylety'), 'price_per_person' => null, 'instructor_reward' => 2700, 'number_of_days' => 3, 'active' => true]);
     }
 
     private function seedEquipment(): void
@@ -114,6 +115,11 @@ class CatalogSeeder extends Seeder
         foreach ($vehicles as $v) {
             Vehicle::updateOrCreate(['name' => $v['name']], $v + ['active' => true]);
         }
+    }
+
+    private static function categoryId(string $slug): ?int
+    {
+        return Category::where('slug->cs', $slug)->value('id');
     }
 
     /** Converts a textual price from CSV to a number, empty → null. */

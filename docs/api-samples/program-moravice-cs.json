@@ -1,0 +1,60 @@
+{
+    "data": {
+        "id": 15,
+        "slug": "moravice",
+        "title": "Moravice",
+        "perex": "Celý den na raftu.",
+        "cover": {
+            "url": "https://system.raftingmorava.cz/uploads/programs/ukazka-moravice.jpg",
+            "width": 1920,
+            "height": 1280,
+            "alt": "Ukázková fotka"
+        },
+        "price": 850,
+        "price_unit": "person",
+        "duration_label": "1 den",
+        "duration_minutes": null,
+        "number_of_days": 1,
+        "difficulty": "easy",
+        "vessels": [
+            {
+                "name": "Raft",
+                "slug": "raft"
+            }
+        ],
+        "region": {
+            "name": "Moravice",
+            "slug": "moravice"
+        },
+        "category": {
+            "name": "Výlety v ČR",
+            "slug": "ceske-vylety"
+        },
+        "description": "<p>Ukázkový popis výletu.</p>",
+        "included": null,
+        "bring": null,
+        "camp": null,
+        "departure_place": null,
+        "price_note": null,
+        "itinerary": [],
+        "group_min": null,
+        "group_max": null,
+        "min_age": null,
+        "gallery": [],
+        "days": [],
+        "schedule_mode": "on_request",
+        "departures": [],
+        "seo": {
+            "title": "Moravice",
+            "description": "Celý den na raftu."
+        },
+        "alternates": {
+            "cs": "moravice",
+            "en": "moravice"
+        }
+    },
+    "meta": {
+        "lang": "cs",
+        "version": 7
+    }
+}
