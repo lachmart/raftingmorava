@@ -161,7 +161,7 @@
                 <li style="{{ $liStyle }}"><strong>Kategorie, plavidla, oblasti</strong> – menu a filtry webu; pořadí přetažením.</li>
                 <li style="{{ $liStyle }}"><strong>Lokace</strong> (souřadnice → mapa nástupních míst) a <strong>Vybavení</strong> (ceník půjčovny) mají sekci „Web“.</li>
                 <li style="{{ $liStyle }}"><strong>Aktuality, stránky, časté dotazy, tým, recenze, partneři</strong> – obsah jednotlivých částí webu. Aktualita bez data publikace je koncept.</li>
-                <li style="{{ $liStyle }}"><strong>Fotky</strong> se před nahráním samy zmenší (max. 1920 px). Vyplňuj popisek – čte ho Google i nevidomí.</li>
+                <li style="{{ $liStyle }}"><strong>Fotky</strong> nahrávej klidně v originále (do 30 MB). Systém je sám zmenší (max. 1920 px), zkomprimuje, otočí a odstraní z nich údaje o místě pořízení. Vyplňuj popisek – čte ho Google i nevidomí.</li>
                 <li style="{{ $liStyle }}"><strong>Nastavení webu</strong> – kontakty, sociální sítě, adresa webu (pro odkaz „Zobrazit na webu“).</li>
                 <li style="{{ $liStyle }}"><strong>Publikovat web</strong> – změny se na webu objeví až po kliknutí. Jestli web publikaci dokončil, zjistíš v Nastavení webu tlačítkem <em>Ověřit stav webu</em>.</li>
             </ul>

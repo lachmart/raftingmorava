@@ -31,6 +31,11 @@ mimo tuto specifikaci.
 
 ## Změny při implementaci (2026-12-29)
 
+**Optimalizace fotek** (2026-12-31) – prohlížeč fotku zmenší na max. 1920 px a server ji při uložení
+zkomprimuje (`App\Support\Web\ImageOptimizer`, GD, kvalita 82), otočí podle EXIF a metadata zahodí.
+PNG bez průhlednosti se uloží jako JPEG, pokud je menší; průhledná loga zůstávají PNG. Originál do
+30 MB; když optimalizace nejde (chybí GD, málo paměti), uloží se soubor beze změny.
+
 **Termíny výletů** – tabulka `program_departures` (`start_date`, `end_date`, `status`
 `open`/`last_places`/`full`, `provisional`, `published`). Je to jen nabídka pro web, **ne výlet**;
 výlet vzniká až převodem poptávky. Stav se nastavuje ručně, účastníci se nepočítají.

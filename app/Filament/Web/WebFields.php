@@ -3,7 +3,9 @@
 namespace App\Filament\Web;
 
 use App\Rules\UniqueTranslatedSlug;
+use App\Support\Web\ImageOptimizer;
 use Closure;
+use Filament\Forms\Components\BaseFileUpload;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\RichEditor;
@@ -16,6 +18,7 @@ use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 // Shared form pieces for website content. Translated fields bind to "<field>.<lang>"
 // inside JSON columns cast to array.
@@ -77,7 +80,7 @@ final class WebFields
         ];
     }
 
-    /** One image stored as {path, width, height, alt{cs,en}}; resized in the browser. */
+    /** One image stored as {path, width, height, alt{cs,en}}; shrunk in the browser, compressed on the server. */
     public static function image(string $field, string $directory, string $label = 'Fotka'): Group
     {
         return Group::make([
@@ -111,6 +114,25 @@ final class WebFields
             ->imageResizeTargetWidth('1920')
             ->imageResizeTargetHeight('1920')
             ->imageResizeUpscale(false)
-            ->maxSize(8192);
+            // Checked in the browser against the original; only the shrunk photo is sent.
+            ->maxSize(30720)
+            ->helperText('Nahraj klidně originál z foťáku nebo mobilu (do 30 MB), systém ho sám zmenší a zkomprimuje.')
+            ->saveUploadedFileUsing(self::storeOptimized(...));
+    }
+
+    private static function storeOptimized(BaseFileUpload $component, TemporaryUploadedFile $file): ?string
+    {
+        $optimized = $file->exists() ? ImageOptimizer::optimize($file->getRealPath()) : null;
+        if ($optimized === null) {
+            return $component->saveUploadedFile($file);
+        }
+
+        $name = pathinfo($component->getUploadedFileNameForStorage($file), PATHINFO_FILENAME);
+        $path = trim($component->getDirectory()."/{$name}.{$optimized['extension']}", '/');
+
+        // Fall back to the original when the disk refuses the write.
+        return $component->getDisk()->put($path, $optimized['contents'], 'public')
+            ? $path
+            : $component->saveUploadedFile($file);
     }
 }
